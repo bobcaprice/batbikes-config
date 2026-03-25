@@ -1,0 +1,63 @@
+services:
+  # Port 9010
+  profile-service:
+    build:
+      context: ../batbikes-profile
+    container_name: batbikes-profile
+    ports:
+      - "9010:8080"
+
+  # Port 9011
+  bike-service:
+    build:
+      context: ../batbikes-bike
+    container_name: batbikes-bike
+    ports:
+      - "9011:8080"
+
+  # Port 9012
+  ride-service:
+    build:
+      context: ../batbikes-ride
+    container_name: batbikes-ride
+    ports:
+      - "9012:8080"
+
+  # Port 9000
+  account-service:
+    build:
+      context: ../batbikes-account
+    container_name: batbikes-account
+    ports:
+      - "9000:8080"services:
+  # Port 9010
+  profile-service:
+    build:
+      context: ../batbikes-profile
+    container_name: batbikes-profile
+    ports:
+      - "9010:8080"
+
+  # Port 9011
+  bike-service:
+    build:
+      context: ../batbikes-bike
+    container_name: batbikes-bike
+    ports:
+      - "9011:8080"
+
+  # Port 9012
+  ride-service:
+    build:
+      context: ../batbikes-ride
+    container_name: batbikes-ride
+    ports:
+      - "9012:8080"
+
+  # Port 9000
+  account-service:
+    build:
+      context: ../batbikes-account
+    container_name: batbikes-account
+    ports:
+      - "9000:8080"
