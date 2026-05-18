@@ -1,32 +1,70 @@
 services:
-  # Port 9010
   profile-service:
     build:
       context: ../batbikes-profile
     container_name: batbikes-profile
     ports:
-      - "9010:8080"
+      - "9010:9010"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://account-service:9000
+      - BATBIKES_GCP_BUCKET_NAME=${BATBIKES_GCP_BUCKET_NAME}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp-key.json
+    volumes:
+      - ${GOOGLE_APPLICATION_CREDENTIALS}:/app/gcp-key.json
+    networks:
+      - batbikes-network
+    depends_on:
+      - account-service
 
-  # Port 9011
   bike-service:
     build:
       context: ../batbikes-bike
     container_name: batbikes-bike
     ports:
-      - "9011:8080"
+      - "9011:9011"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://account-service:9000
+      - BATBIKES_GCP_BUCKET_NAME=${BATBIKES_GCP_BUCKET_NAME}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp-key.json
+    volumes:
+      - ${GOOGLE_APPLICATION_CREDENTIALS}:/app/gcp-key.json
+    networks:
+      - batbikes-network
+    depends_on:
+      - account-service
 
-  # Port 9012
   ride-service:
     build:
       context: ../batbikes-ride
     container_name: batbikes-ride
     ports:
-      - "9012:8080"
+      - "9012:9012"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://account-service:9000
+      - BATBIKES_GCP_BUCKET_NAME=${BATBIKES_GCP_BUCKET_NAME}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcp-key.json
+    volumes:
+      - ${GOOGLE_APPLICATION_CREDENTIALS}:/app/gcp-key.json
+    networks:
+      - batbikes-network
+    depends_on:
+      - account-service
 
-  # Port 9000
   account-service:
     build:
       context: ../batbikes-account
     container_name: batbikes-account
     ports:
-      - "9000:8080"services:
+      - "9000:9000"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - SPRING_SECURITY_OAUTH2_AUTHORIZATIONSERVER_ISSUER=http://account-service:9000
+    networks:
+      - batbikes-network
+
+networks:
+  batbikes-network:
+    driver: bridge
